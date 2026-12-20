@@ -7,3 +7,8 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+
+app:
+  admin:
+    email: admin@ticketly.local
+    password: ${ADMIN_PASSWORD:ChangeMe123}

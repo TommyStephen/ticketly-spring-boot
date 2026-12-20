@@ -3,6 +3,7 @@ package com.ticketly.ticketing.exception;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -23,5 +24,13 @@ public class GlobalExceptionHandler {
         ex.getBindingResult().getFieldErrors()
           .forEach(e -> errors.put(e.getField(), e.getDefaultMessage()));
         return ResponseEntity.badRequest().body(errors);
+    }
+
+    @ExceptionHandler({DuplicateResourceException.class, DataIntegrityViolationException.class})
+    public ResponseEntity<Map<String, String>> conflict(Exception ex) {
+        String message = ex instanceof DuplicateResourceException
+                ? ex.getMessage()
+                : "Request conflicts with existing data";
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", message));
     }
 }
