@@ -1,0 +1,14 @@
+# Ticketly: Event Ticket Booking (Spring Boot + React + MySQL)
+
+## Run locally
+1. Create the database: `CREATE DATABASE ticketing;`
+2. Set `DB_PASSWORD` as an environment variable
+3. Run `TicketingApplication`
+
+## Learning steps
+| Tag | What it covers |
+|---|---|
+| step-01-venue-crud | Entity, repository, DTO, service, controller, validation |
+| step-02-users-registration | Users, roles, BCrypt, admin seeding |
+
+Switch to a step: `git switch -c my-practice <tag>`
