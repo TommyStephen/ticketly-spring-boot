@@ -12,3 +12,6 @@ app:
   admin:
     email: admin@ticketly.local
     password: ${ADMIN_PASSWORD:ChangeMe123}
+  jwt:
+    secret: ${JWT_SECRET:local-dev-only-secret-key-change-me-0123456789}
+    expiration-minutes: 60
