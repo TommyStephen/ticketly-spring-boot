@@ -59,6 +59,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest req) {
+        System.out.println("login called for " + req.email());
         String email = normalizeEmail(req.email());
 
         authenticationManager.authenticate(

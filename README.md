@@ -10,5 +10,6 @@
 |---|---|
 | step-01-venue-crud | Entity, repository, DTO, service, controller, validation |
 | step-02-users-registration | Users, roles, BCrypt, admin seeding |
-| step-03-jwt-login | JWT login and role-based access control |   
+| step-03-jwt-login | JWT login and role-based access control |
+| step-04-venue-seating | Venue seating types, sections, seat generation |
 Switch to a step: `git switch -c my-practice <tag>`

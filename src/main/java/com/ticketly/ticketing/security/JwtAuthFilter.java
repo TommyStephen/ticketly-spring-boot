@@ -1,5 +1,6 @@
 package com.ticketly.ticketing.security;
 
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -42,8 +43,12 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
                 auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(auth);
-            } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ex) {
-                // bad token: leave the request unauthenticated; Security will answer 401
+            } catch (ExpiredJwtException ex) {
+                request.setAttribute("auth_error", "Token has expired. Please log in again");
+            } catch (JwtException | IllegalArgumentException ex) {
+                request.setAttribute("auth_error", "Bearer token is not valid");
+            } catch (UsernameNotFoundException ex) {
+                request.setAttribute("auth_error", "User for this token no longer exists");
             }
         }
         chain.doFilter(request, response);

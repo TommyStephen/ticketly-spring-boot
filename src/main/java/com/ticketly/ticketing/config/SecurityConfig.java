@@ -35,9 +35,11 @@ public class SecurityConfig {
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint((req, res, ex) -> {
+                            Object reason = req.getAttribute("auth_error");
+                            String message = reason != null ? reason.toString() : "Authentication required";
                             res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                             res.setContentType("application/json");
-                            res.getWriter().write("{\"error\":\"Authentication required\"}");
+                            res.getWriter().write("{\"error\":\"" + message + "\"}");
                         })
                         .accessDeniedHandler((req, res, ex) -> {
                             res.setStatus(HttpServletResponse.SC_FORBIDDEN);

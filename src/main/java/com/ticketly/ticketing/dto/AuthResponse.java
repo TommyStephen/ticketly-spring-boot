@@ -1,3 +1,9 @@
 package com.ticketly.ticketing.dto;
 
-public record AuthResponse(String token, String tokenType, long expiresInSeconds, UserResponse user) {}
+public record AuthResponse(
+        String token,
+        String tokenType,
+        long expiresInSeconds,
+        UserResponse user) {
+
+}
